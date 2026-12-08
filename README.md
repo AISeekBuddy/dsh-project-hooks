@@ -72,7 +72,7 @@
 # 直接从 GitHub（现在就能装）
 dsh plugin --profile <name> add github:AISeekBuddy/dsh-project-hooks
 
-# 从 npm（发布后）
+# 从 npm
 dsh plugin --profile <name> add dsh-project-hooks
 
 # 桌面端：插件管理里填包名或仓库地址
