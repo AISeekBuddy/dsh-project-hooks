@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "项目级 Hooks",
-    "description": "把工作区 .dsh/hooks.json 里声明的钩子挂到在该目录启动的每个会话上（PreToolUse 拦截 / PostToolUse 回灌）。"
+    "description": "按会话生效的项目级钩子：每个工作区自己的 .dsh/hooks.json，在该目录启动的会话上执行 PreToolUse / PostToolUse。"
   }
 }

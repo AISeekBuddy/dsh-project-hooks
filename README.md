@@ -4,13 +4,13 @@
 
 给 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 用的**项目级 hooks** 插件：
 会话在哪个目录启动，就读那个目录的 `.dsh/hooks.json`，把 `PreToolUse`（拦截）与
-`PostToolUse`（回灌反馈/附加上下文）钩子挂到该会话上。
+`PostToolUse`（回灌反馈 / 附加上下文）钩子挂到该会话上。
 
-DSH 自带的 `@deepseek-ai/dsh-hooks-claude-code` 是进程级（启动读一次、全进程共用，源码里留着
-`TODO(per-session-hook-config)`）。本插件补上项目级这一层。
-
-项目级 **MCP** 由 `dsh-workspace-mcp`（读 `.dsh/mcp.json` / `.mcp.json`）负责，两个插件互补：
-hooks 管"什么时候拦住/回灌"，MCP 管"这个项目接哪些服务器"。
+- **按会话生效**：同一个 profile 里开三个项目，各读各自目录的配置，互不影响
+- **配置跟着仓库走**：钩子写在项目里，换台机器、换个人 clone 下来就是同一套
+- **改完即生效**：按 `mtime + 大小` 缓存，改完配置文件不用重开会话
+- **自带执行器**：钩子进程由插件自己 spawn，不依赖宿主的 shell 执行器
+- 配置格式与 Claude Code 一致，现有的 `hooks.json` 直接能用
 
 ## 配置
 
@@ -60,8 +60,9 @@ hooks 管"什么时候拦住/回灌"，MCP 管"这个项目接哪些服务器"�
         # announceCommands: true       # 加载时把将执行的命令打一条 warn（默认开）
 ```
 
-`inheritUserHooks` 默认 **false**：官方桥插件 `@deepseek-ai/dsh-hooks-claude-code` 已经读用户级配置，
-这里再回退一次会让同一批钩子跑两遍。只有确定没装桥插件时才打开。
+`inheritUserHooks` 默认 **false**：项目没有配置文件时，本插件默认**什么都不做**，不去读用户级的
+`~/.dsh/hooks.json`——否则和别的读用户级配置的组件撞上时，同一批钩子会跑两遍。
+确实只有本插件、并且想要"项目没配就用全局"时再打开。
 
 ## 安装
 
@@ -91,16 +92,18 @@ POSIX 用 `$SHELL`（缺省 `/bin/sh`）`-c`，Windows 用 `%ComSpec%` / `cmd.ex
 超时或工具调用被取消时按进程树整棵杀（POSIX 杀进程组，Windows 用 `taskkill /t /f`），
 不会留下跑着的解释器。
 
-原因：官方 protocol 的 `runHook(ctx.shell, …)` 依赖 dsh 的 shell 执行器。在 dsh 0.2.2-rc.5 的某些
-profile 里该执行器一进去就抛 `bash.run is not a function`，异常又被 protocol 吞成 `pass`，
-表面上钩子全绿、实际一次都没跑。`dsh-workspace-mcp` 的项目级 MCP 能正常工作，正是因为它自己
-spawn（MCP stdio 传输）。输出解析仍复用 protocol 的 `parseHookOutput`，判定语义不变。
+原因：宿主的 shell 执行器在某些 profile 下不可用（进去就抛 `bash.run is not a function`），
+而这类失败又常常被上层吞成"通过"——表面上钩子全绿、实际一次都没跑。自己 spawn 就没有这层不确定性：
+起没起进程、退出码多少，都由插件直接观察到。
 
-所以本插件的 `inject` 只有 `workingDirectory`，没有 `shell`；改回 `runHook(ctx.shell, …)` 会退回那个坑。
+输出解析仍使用宿主 protocol 的 `parseHookOutput`，所以 `exit 2` / `{"decision":"deny"}` /
+`hookSpecificOutput` 这些判定语义和平台其他地方保持一致。因此本插件的 `inject` 只有
+`workingDirectory`，没有 `shell`。
 
 ## 当前范围
 
-接管 `PreToolUse`（拦截）与 `PostToolUse`（block + 附加上下文）。`Stop` / `UserPromptSubmit` / 子 agent 事件仍由官方桥插件负责（如果你同时装了它）。
+接管 `PreToolUse`（拦截 / 询问）与 `PostToolUse`（block + 附加上下文）。
+其余事件（`Stop` / `SessionStart` / 子 agent 等）本插件不处理。
 
 配置里出现本插件不支持的事件时，加载阶段会打一条 `warn` 列出来，不会静默丢弃。
 
