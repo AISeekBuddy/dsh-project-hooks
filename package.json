@@ -1,0 +1,58 @@
+{
+  "name": "dsh-project-hooks",
+  "version": "0.0.1",
+  "description": "Project-level hooks for DeepSeek Harness: read <workspace>/.dsh/hooks.json per session and run it on PreToolUse / PostToolUse (Claude Code compatible)",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "cordis",
+    "hooks",
+    "claude-code"
+  ],
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./package.json": "./package.json",
+    "./icon": "./icon.svg",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "lib/**/*.js",
+    "lib/types/**/*.d.ts",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "license": "MIT",
+  "author": "AISeekBuddy",
+  "engines": {
+    "node": ">=22",
+    "dsh": ">=0.1.7-0 <0.3.0"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "types": "lib/types/index.d.ts",
+  "dependencies": {
+    "@deepseek-ai/dsh-hook-protocol": ">=0.2.2-rc.5 <0.3.0",
+    "@deepseek-ai/schemastery": "~3.19.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AISeekBuddy/dsh-project-hooks.git"
+  },
+  "homepage": "https://github.com/AISeekBuddy/dsh-project-hooks#readme",
+  "bugs": {
+    "url": "https://github.com/AISeekBuddy/dsh-project-hooks/issues"
+  }
+}

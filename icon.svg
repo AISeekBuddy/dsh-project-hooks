@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Project Hooks">
+  <rect width="64" height="64" rx="14" fill="#1F2430"/>
+  <path d="M26 40 L18 48 a7.5 7.5 0 0 1-10.6-10.6 L15.5 29" transform="translate(6 -2)"
+        fill="none" stroke="#7AA2F7" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M38 24 L46 16 a7.5 7.5 0 0 1 10.6 10.6 L48.5 35" transform="translate(-6 2)"
+        fill="none" stroke="#7AA2F7" stroke-width="3.2" stroke-linecap="round" opacity="0.75"/>
+  <path d="M25 39 L39 25" fill="none" stroke="#BB9AF7" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="32" cy="32" r="3.6" fill="#9ECE6A"/>
+</svg>

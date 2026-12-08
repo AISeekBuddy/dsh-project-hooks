@@ -1,0 +1,9 @@
+- insert:
+    - id: project-hooks
+      name: dsh-project-hooks
+      config:
+        files:
+          - .dsh/hooks.json
+        # 超时留空＝用插件默认值（单钩子 60s、单次工具调用总预算 120s）。
+        # 想收紧（比如只挂一个很快的守卫脚本）再显式写 defaultTimeoutMs / totalTimeoutMs。
+        inheritUserHooks: false

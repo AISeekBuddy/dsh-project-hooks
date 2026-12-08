@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Project Hooks",
+    "description": "Run the hooks declared in the workspace's .dsh/hooks.json on PreToolUse / PostToolUse for every session that starts there."
+  }
+}
