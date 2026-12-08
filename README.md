@@ -2,6 +2,8 @@
 
 <img src="./icon.svg" width="72" height="72" alt="Project Hooks">
 
+源码：<https://github.com/AISeekBuddy/dsh-project-hooks> · 问题反馈：[Issues](https://github.com/AISeekBuddy/dsh-project-hooks/issues)
+
 给 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 用的**项目级 hooks** 插件：
 会话在哪个目录启动，就读那个目录的 `.dsh/hooks.json`，把 `PreToolUse`（拦截）与
 `PostToolUse`（回灌反馈 / 附加上下文）钩子挂到该会话上。
@@ -67,14 +69,18 @@
 ## 安装
 
 ```bash
-# 命令行
+# 直接从 GitHub（现在就能装）
+dsh plugin --profile <name> add github:AISeekBuddy/dsh-project-hooks
+
+# 从 npm（发布后）
 dsh plugin --profile <name> add dsh-project-hooks
 
-# 桌面端：插件管理里填包名 dsh-project-hooks
+# 桌面端：插件管理里填包名或仓库地址
 ```
 
-包里的 `cordis.patch.yml` 会在 profile 里 insert 一个 `project-hooks` 实例，装上即生效。
-`@deepseek-ai/*` 由宿主（dsh 自己）提供，本包把它们声明成 optional peer，不会替你另装一份。
+包里的 `cordis.patch.yml` 会在 profile 里 insert 一个 `project-hooks` 实例，装上即生效，
+不需要手动改 profile 配置。依赖只有 `@deepseek-ai/schemastery`；`@deepseek-ai/dsh-hook-protocol`
+声明为 peer，跟随宿主的版本走。
 
 ## 安全提醒
 
