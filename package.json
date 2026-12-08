@@ -1,6 +1,6 @@
 {
   "name": "dsh-project-hooks",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Project-level hooks for DeepSeek Harness: every session reads .dsh/hooks.json from its own workspace and runs those PreToolUse / PostToolUse commands.",
   "keywords": [
     "dsh",
